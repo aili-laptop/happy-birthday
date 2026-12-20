@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Karim — 21.12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@500;600&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #f7f7f7;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Caveat', cursive;
+      color: #18181b;
+    }
+
+    .phone-canvas {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 24px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .hero-header {
+      padding: 16px 22px 14px;
+      position: relative;
+    }
+
+    .date-badge {
+      text-align: right;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #1c222d;
+      margin-bottom: 2px;
+    }
+
+    .main-title {
+      font-family: 'Alex Brush', cursive;
+      font-size: 46px;
+      font-weight: 400;
+      line-height: 1.05;
+      color: #1a202c;
+    }
+
+    .sub-title {
+      font-family: 'Alex Brush', cursive;
+      font-size: 30px;
+      line-height: 1.1;
+      color: #2d3748;
+      margin-top: 2px;
+    }
+
+    .notebook-stage {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      border-top: 3px solid #1b2436;
+      border-bottom: 3px solid #1b2436;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .bg-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .side-tag {
+      position: absolute;
+      left: 12px;
+      top: 24px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .tag-clip {
+      width: 24px;
+      height: 12px;
+      background: #141414;
+      border-radius: 3px;
+      position: relative;
+    }
+
+    .tag-clip::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 8px;
+      width: 8px;
+      height: 10px;
+      background: #141414;
+      border-radius: 3px 3px 0 0;
+    }
+
+    .tag-card {
+      margin-top: 4px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #ececec;
+      border-radius: 10px;
+      padding: 16px 10px 10px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .tag-card p {
+      font-size: 15px;
+      line-height: 1.15;
+      color: #a3a3a3;
+    }
+
+    .tag-card span {
+      display: block;
+      margin-top: 14px;
+      font-size: 10px;
+      color: #737373;
+      letter-spacing: 2px;
+    }
+
+    .notebook {
+      position: relative;
+      width: 205px;
+      height: 265px;
+      z-index: 4;
+      perspective: 1200px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .spiral-rings {
+      position: absolute;
+      left: -10px;
+      top: 12px;
+      bottom: 12px;
+      width: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .ring {
+      width: 18px;
+      height: 6px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #52525b, #d4d4d8 45%, #27272a);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }.nb-page {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px 16px 16px 4px;
+      transform-origin: left center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease 0.15s;
+      backface-visibility: hidden;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+    }
+
+    .nb-page.flipped {
+      transform: rotateY(-125deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nb-cover {
+      background: linear-gradient(145deg, #232326 0%, #141416 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 14px;
+    }
+
+    .elastic-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 26px;
+      width: 15px;
+      background: repeating-linear-gradient(
+        90deg,
+        #111113,
+        #111113 2px,
+        #26262a 2px,
+        #26262a 4px
+      );
+      box-shadow: -2px 0 4px rgba(0, 0, 0, 0.45), 2px 0 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .tap-hint {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.35);
+      margin-right: 18px;
+    }
+
+    .nb-paper {
+      background-color: #fcfaf5;
+      background-image: linear-gradient(#e7e2d8 1px, transparent 1px);
+      background-size: 100% 22px;
+      border: 1px solid #e0dad0;
+      padding: 20px 16px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .paper-content h3 {
+      font-family: 'Alex Brush', cursive;
+      font-size: 26px;
+      font-weight: 400;
+      color: #18181b;
+      margin-bottom: 6px;
+    }
+
+    .paper-content p {
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+      line-height: 22px;
+      color: #27272a;
+      margin-bottom: 8px;
+    }
+
+    .paper-footer {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      color: #8c857b;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 16px;
+      padding: 18px 20px 14px;
+    }
+
+    .stat-card {
+      background-color: #f3f3f3;
+      border-radius: 14px;
+      min-height: 82px;
+      padding: 12px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .stat-card span {
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      line-height: 1.2;
+      color: #18181b;
+    }
+
+    .bottom-banner-wrap {
+      padding: 6px 24px 0;
+    }
+
+    .bottom-banner {
+      position: relative;
+      background-color: #222222;
+      color: #ffffff;
+      border-radius: 26px;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Caveat', cursive;
+      font-size: 31px;
+      letter-spacing: 0.5px;
+    }
+
+    .paperclip {
+      position: absolute;
+      top: -14px;
+      right: 26px;
+      width: 24px;
+      height: 62px;
+      border: 2.5px solid #b8b8be;
+      border-radius: 14px;
+      transform: rotate(-10deg);
+      box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+    }
+
+    .paperclip::after {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 4px;
+      right: 4px;
+      bottom: 8px;
+      border: 2px solid #d4d4d8;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="phone-canvas">
+    <header class="hero-header">
+      <div class="date-badge">21.12</div>
+      <h1 class="main-title">Happy birthday baby</h1>
+      <p class="sub-title">You're finally 19.</p>
+    </header>
+
+    <section class="notebook-stage">
+      <svg class="bg-lines" viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M-20 70 C 120 110, 260 50, 420 20" stroke="#1e2229" stroke-width="1.2"/>
+        <path d="M-20 95 C 140 135, 280 75, 420 45" stroke="#1e2229" stroke-width="1"/>
+        <path d="M40 330 C 10 210, 90 120, 175 0" stroke="#1e2229" stroke-width="1.2"/>
+        <path d="M65 330 C 35 215, 110 125, 190 0" stroke="#1e2229" stroke-width="1"/>
+        <path d="M295 0 C 315 110, 260 240, 120 330" stroke="#1e2229" stroke-width="1.1"/>
+        <path d="M315 0 C 335 115, 280 245, 145 330" stroke="#1e2229" stroke-width="1"/>
+      </svg>
+
+      <div class="side-tag">
+        <div class="tag-clip"></div>
+        <div class="tag-card">
+          <p>This girl<br>loves you</p>
+          <span>•••</span>
+        </div>
+      </div>
+
+      <div class="notebook" id="notebook" title="Нажми, чтобы открыть и листать">
+        <div class="spiral-rings" id="spiralRings"></div>
+
+        <div class="nb-page nb-cover">
+          <div class="elastic-band"></div>
+          <span class="tap-hint">tap to open</span>
+        </div>
+
+        <div class="nb-page nb-paper">
+          <div class="paper-content">
+            <h3>My dearest Karim,</h3>
+            <p>С днём рождения, любимый! Спасибо за каждый день, за твою поддержку, улыбку и тепло рядом с тобой.</p>
+            <p>Пусть твои 19 лет будут самыми яркими и счастливыми.</p>
+          </div>
+          <div class="paper-footer">
+            <span>нажми, чтобы листать →</span>
+            <span>1 / 3</span>
+          </div>
+        </div>
+
+        <div class="nb-page nb-paper">
+          <div class="paper-content">
+            <h3>Our little story</h3>
+            <p>От нашей первой встречи 30 апреля до сегодняшнего дня прошло уже 234 дня — и каждый из них особенный.</p>
+          </div>
+          <div class="paper-footer">
+            <span>нажми, чтобы листать →</span>
+            <span>2 / 3</span>
+          </div>
+        </div>
+
+        <div class="nb-page nb-paper">
+          <div class="paper-content">
+            <h3>Forever yours</h3>
+            <p>Я всегда рядом. Люблю тебя бесконечно ❤️</p>
+          </div>
+          <div class="paper-footer">
+            <span>нажми, чтобы закрыть ↺</span>
+            <span>3 / 3</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span>First meeting - 30.04</span>
+      </div>
+      <div class="stat-card">
+        <span>The first “I love you” -<br>07.08</span>
+      </div>
+      <div class="stat-card">
+        <span>Started dating - 04.08</span>
+      </div>
+      <div class="stat-card">
+        <span>Together - 234 days</span>
+      </div>
+    </section>
+
+    <footer class="bottom-banner-wrap">
+      <div class="bottom-banner">
+        <span>I love you Karim</span>
+        <div class="paperclip" aria-hidden="true"></div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const spiralContainer = document.getElementById('spiralRings');
+      for (let i = 0; i < 16; i++) {
+        const ring = document.createElement('div');
+        ring.className = 'ring';
+        spiralContainer.appendChild(ring);
+      }
+
+      const notebook = document.getElementById('notebook');
+      const pages = Array.from(notebook.querySelectorAll('.nb-page'));
+      let currentPage = 0;
+
+      function renderNotebook() {
+        pages.forEach((page, index) => {
+          page.style.zIndex = pages.length - index;
+          if (index < currentPage) {
+            page.classList.add('flipped');
+          } else {
+            page.classList.remove('flipped');
+          }
+        });
+      }
+
+      notebook.addEventListener('click', () => {
+        if (currentPage < pages.length - 1) {
+          currentPage++;
+        } else {
+          currentPage = 0;
+        }
+        renderNotebook();
+      });
+
+      renderNotebook();
+    });
+  </script>
+</body>
+</html>
